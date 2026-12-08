@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one has one permutation, an all-black 1 × 1 board, zero white words, and one placement, the empty set. Both patterns require four indices. A white run of length one is a word.",
+      "clause": "all-positive-orders",
+      "conclusion": "The same equivalence applies at each positive order.",
+      "definitions": "The shift i ↦ i + 1 identifies Fin n with {1,…,n} and preserves strict order.",
+      "dependencies": "Mathlib Fin and Equiv.Perm encode all bijections of the n-element index set.",
+      "hypotheses": "The only order hypothesis is 1 ≤ n.",
+      "nonvacuity": "An identity permutation exists in each positive order. For the forbidden permutations 2143 and 3412, independent bipartite matching enumeration for order four gives five complete placements each.",
+      "quantifiers": "All positive n and all permutations of n letters.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.9 in v1 (2026). Their Proposition 3.8 proves skew-merged → one or two placements, and Theorem 3.7 characterizes exactly one placement. They credit Stankova, Forbidden subsequences (1994), Theorem 2.9, for the two-pattern characterization. TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0 supplies the complete Lean equivalence in SkewMergedRook.result, with SkewMergedRookRegions.skew_iff_avoidance bridging the definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one has one permutation, an all-black 1 × 1 board, zero white words, and one placement, the empty set. Both patterns require four indices. A white run of length one is a word.",
+      "clause": "skew-merged-partition",
+      "conclusion": "Skew-merged is equivalent to avoiding both patterns.",
+      "definitions": "One set of positions carries increasing values and its complement carries decreasing values.",
+      "dependencies": "The paper cites Stankova’s Theorem 2.9. The pinned theorem skew_iff_avoidance proves the same correspondence for all positive orders.",
+      "hypotheses": "The values are distinct because w is a permutation.",
+      "nonvacuity": "An identity permutation exists in each positive order. For the forbidden permutations 2143 and 3412, independent bipartite matching enumeration for order four gives five complete placements each.",
+      "quantifiers": "The partition ranges over the positions of each permutation.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.9 in v1 (2026). Their Proposition 3.8 proves skew-merged → one or two placements, and Theorem 3.7 characterizes exactly one placement. They credit Stankova, Forbidden subsequences (1994), Theorem 2.9, for the two-pattern characterization. TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0 supplies the complete Lean equivalence in SkewMergedRook.result, with SkewMergedRookRegions.skew_iff_avoidance bridging the definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one has one permutation, an all-black 1 × 1 board, zero white words, and one placement, the empty set. Both patterns require four indices. A white run of length one is a word.",
+      "clause": "forbidden-relative-orders",
+      "conclusion": "The negated disjunction excludes occurrences of both patterns.",
+      "definitions": "2143 has w(j) < w(i) < w(l) < w(k). 3412 has w(k) < w(l) < w(i) < w(j).",
+      "dependencies": "Order on Fin n and SkewMergedRookRegions.skew_iff_avoidance.",
+      "hypotheses": "Indices satisfy i < j < k < l.",
+      "nonvacuity": "An identity permutation exists in each positive order. For the forbidden permutations 2143 and 3412, independent bipartite matching enumeration for order four gives five complete placements each.",
+      "quantifiers": "Every strictly increasing quadruple of positions of w.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.9 in v1 (2026). Their Proposition 3.8 proves skew-merged → one or two placements, and Theorem 3.7 characterizes exactly one placement. They credit Stankova, Forbidden subsequences (1994), Theorem 2.9, for the two-pattern characterization. TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0 supplies the complete Lean equivalence in SkewMergedRook.result, with SkewMergedRookRegions.skew_iff_avoidance bridging the definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one has one permutation, an all-black 1 × 1 board, zero white words, and one placement, the empty set. Both patterns require four indices. A white run of length one is a word.",
+      "clause": "permutation-grid",
+      "conclusion": "The filtered set is exactly the set of white cells in Grid(w).",
+      "definitions": "A cell (i,j) is white exactly when w(i) ≠ j.",
+      "dependencies": "The paper’s §3.2 convention and the definition of permGrid in the pinned Lean development.",
+      "hypotheses": "The grid is square and injectivity and surjectivity give one black square in each row and column.",
+      "nonvacuity": "An identity permutation exists in each positive order. For the forbidden permutations 2143 and 3412, independent bipartite matching enumeration for order four gives five complete placements each.",
+      "quantifiers": "Every cell of Fin n × Fin n is considered.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.9 in v1 (2026). Their Proposition 3.8 proves skew-merged → one or two placements, and Theorem 3.7 characterizes exactly one placement. They credit Stankova, Forbidden subsequences (1994), Theorem 2.9, for the two-pattern characterization. TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0 supplies the complete Lean equivalence in SkewMergedRook.result, with SkewMergedRookRegions.skew_iff_avoidance bridging the definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one has one permutation, an all-black 1 × 1 board, zero white words, and one placement, the empty set. Both patterns require four indices. A white run of length one is a word.",
+      "clause": "complete-rook-placement",
+      "conclusion": "Each word is met at least once by coverage and at most once by pairwise exclusion.",
+      "definitions": "sameAcross and sameDown require a common row or column and whiteness along the closed interval between cells. These characterize membership in the same maximal white run.",
+      "dependencies": "The paper’s §2 definitions and the Lean definitions of sameAcross, sameDown and isPlacement.",
+      "hypotheses": "R ⊆ W. Distinct cells of R cannot share either word.",
+      "nonvacuity": "An identity permutation exists in each positive order. For the forbidden permutations 2143 and 3412, independent bipartite matching enumeration for order four gives five complete placements each.",
+      "quantifiers": "Every distinct pair of selected cells and both words through each white cell.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.9 in v1 (2026). Their Proposition 3.8 proves skew-merged → one or two placements, and Theorem 3.7 characterizes exactly one placement. They credit Stankova, Forbidden subsequences (1994), Theorem 2.9, for the two-pattern characterization. TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0 supplies the complete Lean equivalence in SkewMergedRook.result, with SkewMergedRookRegions.skew_iff_avoidance bridging the definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one has one permutation, an all-black 1 × 1 board, zero white words, and one placement, the empty set. Both patterns require four indices. A white run of length one is a word.",
+      "clause": "full-equivalence-and-count",
+      "conclusion": "Both directions are present. Exactly one or exactly two is the disjunction of two exact natural number equalities.",
+      "definitions": "rookCount is the cardinality of the powerset of white cells filtered by isPlacement, so each placement set contributes once.",
+      "dependencies": "Mathlib Finset.powerset, Finset.filter and Finset.card. The adapter composes the symmetric pattern equivalence and the symmetric fixed result.",
+      "hypotheses": "The grid comes from w and the count is of complete placements.",
+      "nonvacuity": "An identity permutation exists in each positive order. For the forbidden permutations 2143 and 3412, independent bipartite matching enumeration for order four gives five complete placements each.",
+      "quantifiers": "The equivalence holds for each permutation of every positive order.",
+      "scope_and_credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.9 in v1 (2026). Their Proposition 3.8 proves skew-merged → one or two placements, and Theorem 3.7 characterizes exactly one placement. They credit Stankova, Forbidden subsequences (1994), Theorem 2.9, for the two-pattern characterization. TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0 supplies the complete Lean equivalence in SkewMergedRook.result, with SkewMergedRookRegions.skew_iff_avoidance bridging the definitions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "591ae996a7b94ce5737c8dd98966826132066ac38ea81086ad898d1d2bb39362",
+  "repository": "lean4human/L4H-20261208-024928-C9C1-LewisWonSkewMergedRookPlacementsConjecture39",
+  "reviewer_operation": "site-review-wABAOPf28bYJsMQqgmj-TlRQRyViz0GEbXkaqfM_T1w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese statements agree with the full text of Conjecture 3.9 under the definitions in §2 and §3. The clauses account for the complete scope: the all-order permutation domain, the skew-merged partition and both forbidden patterns, identification of the black squares, maximal white runs, completeness and exact cardinality, and both implications.",
+  "source_digest": "83ba7b4b6c75f492ae382a8fab6a12cd3577de897c09bc19b37e9a52c92a7936",
+  "target_id": "proposition"
+}
