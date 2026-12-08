@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-024928-C9C1-LewisWonSkewMergedRookPlacementsConjecture39",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\geq 1$ and every permutation $w\\in S_n$, $w$ is skew-merged if and only if $\\operatorname{Grid}(w)$ admits exactly one or exactly two complete non-attacking rook placements.\n\nA permutation is skew-merged if its entries can be partitioned into an increasing subsequence and a decreasing subsequence. Equivalently it avoids both $3412$ and $2143$. A pattern occurs when four entries in increasing index order have that relative order.\n\nThe grid $\\operatorname{Grid}(w)$ is the $n\\times n$ crossword grid with black squares $(i,w(i))$ and all other squares white. A complete non-attacking rook placement is a set of white squares meeting each maximal contiguous horizontal run and each maximal contiguous vertical run of white squares exactly once.",
+          "title": "Lewis and Won’s Conjecture 3.9 on Skew-Merged Permutations and Rook Placements",
+          "value": "The equivalence characterizes all permutation grids with at most two complete rook placements by two forbidden permutation patterns. The paper also uses it to derive an enumeration for grids with exactly two placements."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个排列 $w\\in S_n$，$w$ 是斜合并排列（skew-merged permutation）当且仅当 $\\operatorname{Grid}(w)$ 恰有一种或恰有两种完整的互不攻击的车放置。\n\n斜合并排列的各项可划分为一个严格递增子序列和一个严格递减子序列。等价地，它同时避开模式 $3412$ 和 $2143$。如果按下标递增选出的四项具有某个模式的相对大小次序，就称该排列含有这个模式。\n\n$\\operatorname{Grid}(w)$ 是 $n\\times n$ 的填字网格，其中 $(i,w(i))$ 为黑格，其余为白格。一次完整的互不攻击的车放置选取若干白格，使每个极大横向连续白格段和每个极大纵向连续白格段都恰好含有一个所选白格。",
+          "title": "Lewis 与 Won 关于斜合并排列与车放置的猜想 3.9",
+          "value": "该等价命题用两个禁模式刻画了所有至多有两种完整车放置的排列网格。原文还据此推导恰有两种放置的网格的计数公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "arXiv:2609.03081v1, §3.3, Conjecture 3.9, p. 16",
+        "path": "README.md",
+        "prior_credit": "Lewis and Won prove the forward implication in Proposition 3.8 and characterize the grids with exactly one placement in Theorem 3.7. They cite Stankova’s Theorem 2.9 for the equivalence with avoidance of 3412 and 2143. The pinned trureturing theorem SkewMergedRook.result proves the full equivalence for every positive order.",
+        "revision": "36eb5082e059ca96f005ff6606046795b25c19a3",
+        "sha256": "83ba7b4b6c75f492ae382a8fab6a12cd3577de897c09bc19b37e9a52c92a7936"
+      },
+      "state": "preparing",
+      "target_digest": "522f00276b6dac800c4178454db8019a99c1adb4accf09024efd04f8402390b9"
+    }
+  }
 }
