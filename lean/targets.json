@@ -24,6 +24,30 @@
           "value": "该等价命题用两个禁模式刻画了所有至多有两种完整车放置的排列网格。原文还据此推导恰有两种放置的网格的计数公式。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one has one permutation, an all-black 1 × 1 board, zero white words, and one placement, the empty set. Both patterns require four indices. A white run of length one is a word.",
+        "correspondence": {
+          "conclusion": "Pattern avoidance is equivalent in both directions to the placement count being exactly 1 or exactly 2.",
+          "correspondence": "Reindex by i ↦ i + 1, use the cited equivalence of the partition definition with avoidance, and count subsets of white squares meeting each word exactly once.",
+          "definitions": "The source’s permutation grid, across and down words, complete rook placement, and skew-merged permutation correspond respectively to whiteCells, sameAcross and sameDown, isPlacement, and avoidsPatterns.",
+          "hypotheses": "All positive natural orders n and all permutations of Fin n, matching the positive n and all w ∈ Sₙ in the paper setting.",
+          "reviewer": "site-review-wABAOPf28bYJsMQqgmj-TlRQRyViz0GEbXkaqfM_T1w",
+          "scope": "The complete biconditional of Conjecture 3.9. Its ensuing enumeration formula and Conjectures 3.10 and 3.17 concern separate propositions.",
+          "source_statement": "Lewis and Won, arXiv:2609.03081v1, §3.3, Conjecture 3.9, printed p. 16"
+        },
+        "dependencies": "The target imports Mathlib only. The proof adapter imports the two named declarations at the fixed TrureTuring commit. The published conjecture was open in the cited version, which proves the forward implication and the one-placement characterization.",
+        "domains": "Fin n indexes the rows and columns. The board and each placement are finite sets of cells. Placement counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "3cebc0063b80d9b5ff2c7cd1a4e8b49f3f354dde94809c50e84c2898b4f285f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "591ae996a7b94ce5737c8dd98966826132066ac38ea81086ad898d1d2bb39362"
+        },
+        "nonvacuity": "An identity permutation exists in each positive order. For the forbidden permutations 2143 and 3412, independent bipartite matching enumeration for order four gives five complete placements each.",
+        "preparer": "site-publication-36eb5082e059ca96f005ff6606046795b25c19a3",
+        "reviewer": "site-review-wABAOPf28bYJsMQqgmj-TlRQRyViz0GEbXkaqfM_T1w",
+        "source_sha256": "83ba7b4b6c75f492ae382a8fab6a12cd3577de897c09bc19b37e9a52c92a7936",
+        "target_digest": "522f00276b6dac800c4178454db8019a99c1adb4accf09024efd04f8402390b9"
+      },
       "source": {
         "authors": [
           "Joel Brewster Lewis",
@@ -35,7 +59,7 @@
         "revision": "36eb5082e059ca96f005ff6606046795b25c19a3",
         "sha256": "83ba7b4b6c75f492ae382a8fab6a12cd3577de897c09bc19b37e9a52c92a7936"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "522f00276b6dac800c4178454db8019a99c1adb4accf09024efd04f8402390b9"
     }
   }

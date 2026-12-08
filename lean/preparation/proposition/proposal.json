@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\geq 1$ and every permutation $w\\in S_n$",
+      "id": "all-positive-orders",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ w : Equiv.Perm (Fin n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation is skew-merged if its entries can be partitioned into an increasing subsequence and a decreasing subsequence.",
+      "id": "skew-merged-partition",
+      "lean_fragment": "LewisWonConjecture39.avoidsPatterns w ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently it avoids both $3412$ and $2143$. A pattern occurs when four entries in increasing index order have that relative order.",
+      "id": "forbidden-relative-orders",
+      "lean_fragment": "¬ ((w j < w i ∧ w i < w l ∧ w l < w k) ∨\n      (w k < w l ∧ w l < w i ∧ w i < w j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The grid $\\operatorname{Grid}(w)$ is the $n\\times n$ crossword grid with black squares $(i,w(i))$ and all other squares white.",
+      "id": "permutation-grid",
+      "lean_fragment": "Finset.univ.filter (fun c => w c.1 ≠ c.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete non-attacking rook placement is a set of white squares meeting each maximal contiguous horizontal run and each maximal contiguous vertical run of white squares exactly once.",
+      "id": "complete-rook-placement",
+      "lean_fragment": "∀ c ∈ W, (∃ d ∈ R, LewisWonConjecture39.sameAcross W c d) ∧\n      (∃ d ∈ R, LewisWonConjecture39.sameDown W c d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$w$ is skew-merged if and only if $\\operatorname{Grid}(w)$ admits exactly one or exactly two complete non-attacking rook placements.",
+      "id": "full-equivalence-and-count",
+      "lean_fragment": "LewisWonConjecture39.avoidsPatterns w ↔\n      (LewisWonConjecture39.rookCount (LewisWonConjecture39.whiteCells w) = 1 ∨\n        LewisWonConjecture39.rookCount (LewisWonConjecture39.whiteCells w) = 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-36eb5082e059ca96f005ff6606046795b25c19a3",
+  "reading": {
+    "en": {
+      "contribution": "Two forbidden patterns characterize precisely the permutations whose grids have one or two complete rook placements, uniformly across all positive orders.",
+      "credit": "Joel Brewster Lewis and Robert Won posed Conjecture 3.9 in v1 (2026). Their Proposition 3.8 proves skew-merged → one or two placements, and Theorem 3.7 characterizes exactly one placement. They credit Stankova, Forbidden subsequences (1994), Theorem 2.9, for the two-pattern characterization. TrureTuring e06a13acafb2078b0f9de23b9d7aeb845b287ea0 supplies the complete Lean equivalence in SkewMergedRook.result, with SkewMergedRookRegions.skew_iff_avoidance bridging the definitions.",
+      "motivation": "The number of complete rook placements depends on how the black cells split the rows and columns of a permutation grid. Conjecture 3.9 asks how the cases with one or two placements are reflected in the permutation.",
+      "statement": "For every integer $n\\geq 1$ and every permutation $w\\in S_n$, $w$ is skew-merged if and only if $\\operatorname{Grid}(w)$ admits exactly one or exactly two complete non-attacking rook placements.\n\nA permutation is skew-merged if its entries can be partitioned into an increasing subsequence and a decreasing subsequence. Equivalently it avoids both $3412$ and $2143$. A pattern occurs when four entries in increasing index order have that relative order.\n\nThe grid $\\operatorname{Grid}(w)$ is the $n\\times n$ crossword grid with black squares $(i,w(i))$ and all other squares white. A complete non-attacking rook placement is a set of white squares meeting each maximal contiguous horizontal run and each maximal contiguous vertical run of white squares exactly once.",
+      "title": "Lewis and Won’s Conjecture 3.9 on Skew-Merged Permutations and Rook Placements"
+    },
+    "zh": {
+      "contribution": "两个禁模式刻画了所有恰有一种或两种完整车放置的置换网格，适用于每个正阶。",
+      "credit": "Joel Brewster Lewis 与 Robert Won 在 2026 年的 arXiv:2609.03081v1 提出猜想 3.9。原文命题 3.8 证明正向，定理 3.7 刻画恰有一种放置的情形，并引 Stankova 1994 年的定理 2.9 给出避模式刻画。TrureTuring 固定提交 e06a13acafb2078b0f9de23b9d7aeb845b287ea0 的 SkewMergedRook.result 给出全阶双向形式化证明，skew_iff_avoidance 连接两种斜合并定义。",
+      "motivation": "置换网格中的黑格分隔横向和纵向白格段。猜想 3.9 问哪些置换的网格恰有一种或两种完整车放置。",
+      "statement": "对每个正整数 $n$ 和每个排列 $w\\in S_n$，$w$ 是斜合并排列（skew-merged permutation）当且仅当 $\\operatorname{Grid}(w)$ 恰有一种或恰有两种完整的互不攻击的车放置。\n\n斜合并排列的各项可划分为一个严格递增子序列和一个严格递减子序列。等价地，它同时避开模式 $3412$ 和 $2143$。如果按下标递增选出的四项具有某个模式的相对大小次序，就称该排列含有这个模式。\n\n$\\operatorname{Grid}(w)$ 是 $n\\times n$ 的填字网格，其中 $(i,w(i))$ 为黑格，其余为白格。一次完整的互不攻击的车放置选取若干白格，使每个极大横向连续白格段和每个极大纵向连续白格段都恰好含有一个所选白格。",
+      "title": "Lewis 与 Won 关于斜合并排列与车放置的猜想 3.9"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-024928-C9C1-LewisWonSkewMergedRookPlacementsConjecture39",
+  "review_scope": {
+    "boundary_cases": "Order one has one permutation, an all-black 1 × 1 board, zero white words, and one placement, the empty set. Both patterns require four indices. A white run of length one is a word.",
+    "correspondence": {
+      "conclusion": "Pattern avoidance is equivalent in both directions to the placement count being exactly 1 or exactly 2.",
+      "correspondence": "Reindex by i ↦ i + 1, use the cited equivalence of the partition definition with avoidance, and count subsets of white squares meeting each word exactly once.",
+      "definitions": "The source’s permutation grid, across and down words, complete rook placement, and skew-merged permutation correspond respectively to whiteCells, sameAcross and sameDown, isPlacement, and avoidsPatterns.",
+      "hypotheses": "All positive natural orders n and all permutations of Fin n, matching the positive n and all w ∈ Sₙ in the paper setting.",
+      "reviewer": "site-review-wABAOPf28bYJsMQqgmj-TlRQRyViz0GEbXkaqfM_T1w",
+      "scope": "The complete biconditional of Conjecture 3.9. Its ensuing enumeration formula and Conjectures 3.10 and 3.17 concern separate propositions.",
+      "source_statement": "Lewis and Won, arXiv:2609.03081v1, §3.3, Conjecture 3.9, printed p. 16"
+    },
+    "dependencies": "The target imports Mathlib only. The proof adapter imports the two named declarations at the fixed TrureTuring commit. The published conjecture was open in the cited version, which proves the forward implication and the one-placement characterization.",
+    "domains": "Fin n indexes the rows and columns. The board and each placement are finite sets of cells. Placement counts are natural numbers.",
+    "nonvacuity": "An identity permutation exists in each positive order. For the forbidden permutations 2143 and 3412, independent bipartite matching enumeration for order four gives five complete placements each.",
+    "preparer": "site-publication-36eb5082e059ca96f005ff6606046795b25c19a3",
+    "reviewer": "site-review-wABAOPf28bYJsMQqgmj-TlRQRyViz0GEbXkaqfM_T1w",
+    "source_sha256": "83ba7b4b6c75f492ae382a8fab6a12cd3577de897c09bc19b37e9a52c92a7936",
+    "target_digest": "522f00276b6dac800c4178454db8019a99c1adb4accf09024efd04f8402390b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joel Brewster Lewis",
+      "Robert Won"
+    ],
+    "locator": "arXiv:2609.03081v1, §3.3, Conjecture 3.9, p. 16",
+    "path": "README.md",
+    "prior_credit": "Lewis and Won prove the forward implication in Proposition 3.8 and characterize the grids with exactly one placement in Theorem 3.7. They cite Stankova’s Theorem 2.9 for the equivalence with avoidance of 3412 and 2143. The pinned trureturing theorem SkewMergedRook.result proves the full equivalence for every positive order.",
+    "revision": "36eb5082e059ca96f005ff6606046795b25c19a3",
+    "sha256": "83ba7b4b6c75f492ae382a8fab6a12cd3577de897c09bc19b37e9a52c92a7936"
+  },
+  "source_digest": "83ba7b4b6c75f492ae382a8fab6a12cd3577de897c09bc19b37e9a52c92a7936",
+  "sources": {
+    "README.md": {
+      "sha256": "83ba7b4b6c75f492ae382a8fab6a12cd3577de897c09bc19b37e9a52c92a7936"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Order.Fin.Basic\n\nabbrev LewisWonConjecture39.Cell (n : ℕ) := Fin n × Fin n\n\n/-- The white cells of the permutation grid with black cells `(i, w i)`. -/\ndef LewisWonConjecture39.whiteCells {n : ℕ} (w : Equiv.Perm (Fin n)) :\n    Finset (LewisWonConjecture39.Cell n) :=\n  Finset.univ.filter (fun c => w c.1 ≠ c.2)\n\n/-- The cells share a maximal horizontal run of white cells. -/\ndef LewisWonConjecture39.sameAcross {n : ℕ}\n    (W : Finset (LewisWonConjecture39.Cell n)) (c d : LewisWonConjecture39.Cell n) : Prop :=\n  c.1 = d.1 ∧ ∀ j : Fin n, min c.2 d.2 ≤ j → j ≤ max c.2 d.2 → (c.1, j) ∈ W\n\n/-- The cells share a maximal vertical run of white cells. -/\ndef LewisWonConjecture39.sameDown {n : ℕ}\n    (W : Finset (LewisWonConjecture39.Cell n)) (c d : LewisWonConjecture39.Cell n) : Prop :=\n  c.2 = d.2 ∧ ∀ i : Fin n, min c.1 d.1 ≤ i → i ≤ max c.1 d.1 → (i, c.2) ∈ W\n\n/-- A complete placement meets each across word and each down word exactly once. -/\ndef LewisWonConjecture39.isPlacement {n : ℕ}\n    (W R : Finset (LewisWonConjecture39.Cell n)) : Prop :=\n  R ⊆ W ∧\n    (∀ c ∈ R, ∀ d ∈ R, c ≠ d →\n      ¬ LewisWonConjecture39.sameAcross W c d ∧ ¬ LewisWonConjecture39.sameDown W c d) ∧\n    ∀ c ∈ W, (∃ d ∈ R, LewisWonConjecture39.sameAcross W c d) ∧\n      (∃ d ∈ R, LewisWonConjecture39.sameDown W c d)\n\nopen Classical in\nnoncomputable def LewisWonConjecture39.rookCount {n : ℕ}\n    (W : Finset (LewisWonConjecture39.Cell n)) : ℕ :=\n  (W.powerset.filter (fun R => LewisWonConjecture39.isPlacement W R)).card\n\n/-- The two forbidden relative orders are `2143` and `3412`. -/\ndef LewisWonConjecture39.avoidsPatterns {n : ℕ} (w : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i j k l : Fin n, i < j → j < k → k < l →\n    ¬ ((w j < w i ∧ w i < w l ∧ w l < w k) ∨\n      (w k < w l ∧ w l < w i ∧ w i < w j))\n\n/-- Lewis and Won, arXiv:2609.03081v1, §3.3, Conjecture 3.9. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ w : Equiv.Perm (Fin n),\n    LewisWonConjecture39.avoidsPatterns w ↔\n      (LewisWonConjecture39.rookCount (LewisWonConjecture39.whiteCells w) = 1 ∨\n        LewisWonConjecture39.rookCount (LewisWonConjecture39.whiteCells w) = 2)\n",
+    "state": "preparing",
+    "target_digest": "522f00276b6dac800c4178454db8019a99c1adb4accf09024efd04f8402390b9"
+  },
+  "target_id": "proposition"
+}
